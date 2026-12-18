@@ -1,12 +1,10 @@
-
-
 import './App.css'
+import { AssistantChat } from './features/assistant/AssistantChat'
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
     <>
+      <AssistantChat />
       <h1>NextMove</h1>
     </>
   )
