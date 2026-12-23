@@ -88,5 +88,5 @@ const projectSchema = new Schema({
     }
 }, { timestamps: true });
 
-export const ProjectModel = model("Project", ProjectSchema);
+export const ProjectModel = model("Project", projectSchema);
 
