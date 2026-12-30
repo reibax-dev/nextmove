@@ -1,20 +1,58 @@
 import { Link } from "react-router-dom"
+import { useForm } from "react-hook-form"
+import ProjectForm from "@/components/projects/ProjectForm"
+
 
 
 export default function CreatedProjectView() {
+
+    const initialvalues  = {
+            name: "",
+            client: "",
+            description: ""
+    }
+    const {register, handleSubmit, formState:{errors}} = useForm({defaultValues: initialvalues})
+
+    const handleForm = (data) => {
+       console.log(data) 
+    }
+
   return (
     <>
-        <h1 className="text-5xl font-black">Crear Proyecto</h1>
-        <p className="text-3xl font-light">Completa el formulario para comenzar con tu Proyecto</p>
+        <div className="max-w-3xl mx-auto" >
+            <h1 className="text-5xl font-black">Crear Proyecto</h1>
+            <p className="text-3xl font-light">Completa el formulario para comenzar con tu Proyecto</p>
 
-        <nav className="my-5">
-            <Link className="bg-red-400 hover:bg-red-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors " 
-            to= '/'
+            <nav className="my-5">
+                <Link className="bg-red-400 hover:bg-red-600 px-10 py-3 text-white text-xl font-bold cursor-pointer transition-colors " 
+                to= '/'
+                >
+                Volver al Proyecto 
+                </Link>
+
+            </nav>
+
+            <form   className="mt-10 bg-grey shadow-lg p-10 rounded-lg "
+                    onSubmit={handleSubmit(handleForm)}
+                    noValidate
             >
-            Volver al Proyecto 
-            </Link>
+                <ProjectForm
+                    register={register}
+                    errors={errors}
+                />
 
-        </nav>
+
+                <input  className="bg-blue-400 hover:bg-blue-700 w-full p-3 text-white uppercase font-bold cursor-pointer transition-colors "
+                        type="submit"
+                        value='Crear Proyecto'
+                
+                />
+            </form>
+
+
+
+        </div>
+
     </>
   )
 }
