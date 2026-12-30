@@ -1,4 +1,6 @@
 import { Outlet } from 'react-router-dom'
+import { ToastContainer} from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 import Logo from '@/components/Logo'
 import { AssistantChat } from '@/features/assistant/AssistantChat'
 import NavMenu from '@/components/NavMenu'
@@ -28,6 +30,11 @@ export default function AppLayout() {
             </p>
 
         </footer>
+
+        <ToastContainer
+            pauseOnHover={false}
+            pauseOnFocusLoss={false}
+        />
         
     </>
    
