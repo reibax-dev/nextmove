@@ -39,7 +39,7 @@ export default function CreatedProjectView() {
 
             </nav>
 
-            <form   className="mt-10 bg-grey shadow-lg p-10 rounded-lg "
+            <form   className="mt-10 bg-white shadow-lg p-10 rounded-lg "
                     onSubmit={handleSubmit(handleForm)}
                     noValidate
             >
