@@ -1,19 +1,20 @@
 import { Link } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import ProjectForm from "@/components/projects/ProjectForm"
+import type { ProjectFormData } from "@/types"
 
 
 
 export default function CreatedProjectView() {
 
-    const initialvalues  = {
+    const initialvalues : ProjectFormData = {
             name: "",
             client: "",
             description: ""
     }
     const {register, handleSubmit, formState:{errors}} = useForm({defaultValues: initialvalues})
 
-    const handleForm = (data) => {
+    const handleForm = (data : ProjectFormData) => {
        console.log(data) 
     }
 

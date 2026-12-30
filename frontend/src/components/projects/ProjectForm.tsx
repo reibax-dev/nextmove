@@ -1,18 +1,11 @@
 import type { UseFormRegister, FieldErrors } from 'react-hook-form'
+import type { ProjectFormData } from "@/types"
 
 import  ErrorMessage  from "../ErrorMessage"
 
 type ProjectFormProps = {
-        register: UseFormRegister<{
-            name: string;
-            client: string;
-            description: string;
-        }>
-        errors: FieldErrors<{
-            name: string;
-            client: string;
-            description: string;
-}>
+        register: UseFormRegister <ProjectFormData>
+        errors: FieldErrors <ProjectFormData>
 }
 
 
