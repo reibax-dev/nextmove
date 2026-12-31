@@ -18,7 +18,7 @@ export async function register(req, res) {
     typeof password !== "string"
   ) {
     return res.status(400).json({
-      message: "Nombre de usuario, email y contraseña son obligatorios.",
+      error: "Nombre de usuario, email y contraseña son obligatorios.",
     });
   }
 
@@ -27,17 +27,17 @@ export async function register(req, res) {
 
   if (cleanUsername.length < 3 || cleanUsername.length > 20) {
     return res.status(400).json({
-      message: "El nombre de usuario debe tener entre 3 y 20 caracteres.",
+      error: "El nombre de usuario debe tener entre 3 y 20 caracteres.",
     });
   }
 
   if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
-    return res.status(400).json({ message: "El email no es válido." });
+    return res.status(400).json({ error: "El email no es válido." });
   }
 
   if (password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
     return res.status(400).json({
-      message: "La contraseña debe tener al menos 8 caracteres y un máximo de 72 bytes.",
+      error: "La contraseña debe tener al menos 8 caracteres y un máximo de 72 bytes.",
     });
   }
 
@@ -61,18 +61,18 @@ export async function register(req, res) {
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({
-        message: "El nombre de usuario o el email ya están registrados.",
+        error: "El nombre de usuario o el email ya están registrados.",
       });
     }
 
     if (error.name === "ValidationError") {
       return res.status(400).json({
-        message: "Los datos del usuario no son válidos.",
+        error: "Los datos del usuario no son válidos.",
       });
     }
 
     return res.status(500).json({
-      message: "No se ha podido registrar el usuario.",
+      error: "No se ha podido registrar el usuario.",
     });
   }
 }
