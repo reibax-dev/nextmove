@@ -9,14 +9,12 @@ import { getProjets } from "@/api/ProjectAPI"
 
 export default function DashboardView() {
 
-const {data, isLoading } = useQuery({
-  queryKey: ['projects'], 
-  queryFn: getProjets 
+const {data, isLoading, isError } = useQuery({
+  queryKey: ['projects'],
+  queryFn: getProjets
 })
 
-if (isLoading) return 'Cargando...'
-
-if (data)  return (
+return (
     <>
 
         <h1 className="text-5xl font-black">Proyectos</h1>
@@ -31,7 +29,10 @@ if (data)  return (
 
         </nav>
 
-        {data.length ? (
+        {isLoading && <p className="text-center py-20">Cargando...</p>}
+        {isError && <p className="text-center py-20">No se han podido cargar los proyectos</p>}
+
+        {data && (data.length ? (
             <ul role="list" className="divide-y divide-gray-100 border border-gray-100 mt-10 bg-white shadow-lg">
                 {data.map((project) => (
                   <li key={project._id} className="flex justify-between gap-x-6 px-5 py-10">
@@ -99,7 +100,7 @@ if (data)  return (
             </Link>
 
           </p>
-        )}
+        ))}
 
     </>
   )
