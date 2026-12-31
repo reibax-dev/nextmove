@@ -7,7 +7,7 @@ import { ProjectModel } from "../models/project.model.js";
  */
 const getProjects = async () => {
   //Para la muestra de todos los proyectos, sólo se devuelven nombre, descripción y los id de proyecto y manager.
-  return ProjectModel.find({},{name : 1, description:1, manager:1});
+  return ProjectModel.find({},{name : 1, description:1, manager:1, client: 1});
   //return ProjectModel.find();
 };
 
@@ -19,7 +19,7 @@ const getProjects = async () => {
  */
 const getProjectsByManager = async (id) => {
   //Para la muestra de todos los proyectos, sólo se devuelven nombre,descripción y los id de proyecto y manager.
-  return ProjectModel.find({manager: id}, 'name description');
+  return ProjectModel.find({manager: id}, 'name description client');
   //return ProjectModel.find({manager: id});
 };
 
