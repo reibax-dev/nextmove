@@ -1,5 +1,6 @@
 import { Link , useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
+import { useMutation } from '@tanstack/react-query'
 import { toast } from "react-toastify"
 import ProjectForm from "@/components/projects/ProjectForm"
 import type { ProjectFormData } from "@/types"
@@ -18,11 +19,20 @@ export default function CreatedProjectView() {
     }
     const {register, handleSubmit, formState:{errors}} = useForm({defaultValues: initialvalues})
 
-    const handleForm = async (formData : ProjectFormData) => {
-      const data = await createProject(formData) 
-      toast.success(data)
-      navigate('/')
-    }
+    const {mutate} = useMutation({
+        mutationFn: createProject,
+        onError: (error) => {
+            toast.error(error.message)
+        },
+        onSuccess: (data) => {
+            toast.success(data.message ?? 'Proyecto creado correctamente')
+            navigate('/')
+        }
+    })
+
+    const handleForm = (formData : ProjectFormData) => mutate(formData)
+           
+    
 
   return (
     <>
