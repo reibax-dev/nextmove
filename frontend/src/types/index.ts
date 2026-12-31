@@ -13,6 +13,15 @@ export const projectSchema = z.object({
 
 })
 
+export const dashboardProjectSchema = z.array(
+    projectSchema.pick({
+        _id: true,
+        name: true,
+        client: true,
+        description: true,
+    })
+)
+
 export type Project = z.infer<typeof projectSchema>
 // export type ProjectFormData = Omit<Project, "client" | 'name' | 'description' >
 export type ProjectFormData = Pick<Project, "client" | 'name' | 'description' >
