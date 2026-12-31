@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { UserModel } from "../models/user.model.js";
+import { createUser } from "../repositories/user.repository.js";
 
 /**
  * Registra un usuario y guarda su contraseña como hash.
@@ -44,7 +44,7 @@ export async function register(req, res) {
   try {
     const passwordHash = await bcrypt.hash(password, 10);
 
-    const user = await UserModel.create({
+    const user = await createUser({
       username: cleanUsername,
       email: cleanEmail,
       password: passwordHash,
