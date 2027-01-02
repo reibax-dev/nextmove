@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
-import { createUser } from "../repositories/user.repository.js";
+import jwt from "jsonwebtoken";
+import { createUser, getUserByEmail } from "../repositories/user.repository.js";
 
 /**
  * Registra un usuario y guarda su contraseña como hash.
@@ -73,6 +74,58 @@ export async function register(req, res) {
 
     return res.status(500).json({
       error: "No se ha podido registrar el usuario.",
+    });
+  }
+}
+
+/**
+ * Comprueba el email y la contraseña y genera un token de acceso.
+ *
+ * @param {import("express").Request} req - Contiene email y password.
+ * @param {import("express").Response} res - Envía el resultado del login.
+ * @returns {Promise<import("express").Response>} Respuesta HTTP.
+ */
+export async function login(req, res) {
+  const { email, password } = req.body ?? {};
+
+  if (typeof email !== "string" || typeof password !== "string") {
+    return res.status(400).json({
+      error: "El email y la contraseña son obligatorios.",
+    });
+  }
+
+  try {
+    const cleanEmail = email.trim().toLowerCase();
+    const user = await getUserByEmail(cleanEmail);
+
+    const passwordMatches = user
+      ? await bcrypt.compare(password, user.password)
+      : false;
+
+    if (!user || !passwordMatches) {
+      return res.status(401).json({
+        error: "Email o contraseña incorrectos.",
+      });
+    }
+
+    const token = jwt.sign(
+      { sub: user._id.toString() },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h", algorithm: "HS256" },
+    );
+
+    return res.status(200).json({
+      message: "Inicio de sesión correcto.",
+      token,
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({
+      error: "No se ha podido iniciar sesión.",
     });
   }
 }
