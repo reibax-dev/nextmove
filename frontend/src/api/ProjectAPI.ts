@@ -19,7 +19,7 @@ export async function createProject(formData: ProjectFormData) {
 export async function getProjets () {
     try {
             const {data} =  await api('/projects') 
-            const response = dashboardProjectSchema.safeParse(data)
+            const response = dashboardProjectSchema.safeParse(data.data)
             if ( response.success) {
                 return response.data
             }
