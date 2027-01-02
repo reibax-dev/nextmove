@@ -1,14 +1,11 @@
-
-import { AssistantChat } from './features/assistant/AssistantChat'
-
+import { AssistantChat } from "./features/assistant/AssistantChat";
 
 function App() {
   return (
     <>
       <AssistantChat />
-      
     </>
-  )
+  );
 }
 
-export default App
+export default App;
